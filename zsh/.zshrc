@@ -124,7 +124,10 @@ show_git_branch() {
     echo " [${vcs_info_msg_0_}]"
   fi
 }
-PROMPT='$(last_status)%F{blue}%~%f$(show_git_branch)
+# Device-specific prompt segment. No-op by default; device config
+# (devices/<hostname>/.zshrc) can redefine it.
+show_device_segment() { }
+PROMPT='$(last_status)%F{blue}%~%f$(show_device_segment)$(show_git_branch)
 $ '
 
 alias ls="eza -la --icons=always"
