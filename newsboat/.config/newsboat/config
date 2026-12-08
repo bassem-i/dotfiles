@@ -1,0 +1,51 @@
+# Newsboat config — see `man newsboat` for all options.
+
+# --- General ---
+auto-reload yes
+reload-time 60
+reload-threads 4
+prepopulate-query-feeds yes
+show-read-feeds no
+show-read-articles yes
+confirm-mark-feed-read no
+max-items 500
+cleanup-on-quit yes
+
+# --- Browser ---
+browser "open %u"
+
+# --- Vim-style navigation ---
+bind-key j down
+bind-key k up
+bind-key J next-feed articlelist
+bind-key K prev-feed articlelist
+bind-key G end
+bind-key g home
+bind-key d pagedown
+bind-key u pageup
+bind-key l open
+bind-key h quit
+bind-key a toggle-article-read
+bind-key n next-unread
+bind-key N prev-unread
+bind-key D pb-download
+bind-key U show-urls
+bind-key x pb-delete
+
+# --- Formats ---
+feedlist-format "%4i %n %11u %t"
+articlelist-format "%4i %f %D  %?T?|%-17T|  ?%t"
+datetime-format "%b %d"
+
+# --- Colors ---
+color background          default default
+color listnormal          default default
+color listnormal_unread   default default bold
+color listfocus           black   cyan
+color listfocus_unread    black   cyan    bold
+color info                default black
+color article             default default
+
+highlight article "^(Feed|Title|Author|Link|Date):.*$" cyan default bold
+highlight article "https?://[^ ]+" blue default underline
+highlight article "\\[[0-9]+\\]" magenta default bold

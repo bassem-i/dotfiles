@@ -1,0 +1,2 @@
+# urls is a per-device symlink created by zshrc, not part of the package
+^/\.config/newsboat/urls$

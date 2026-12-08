@@ -2,6 +2,8 @@
 devices
 # Tmux plugins can be installed using Ctrl+A then Shift+I
 tmux/.config/tmux/plugins
+# Newsboat urls is a symlink to devices/<hostname>/newsboat/urls (see zshrc)
+newsboat/.config/newsboat/urls
 # Lazygit state
 lazygit/.config/lazygit/state.yml
 

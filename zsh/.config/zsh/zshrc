@@ -111,7 +111,15 @@ VI_MODE_SET_CURSOR=true
 
 # Configure the prompt
 autoload -Uz vcs_info
-precmd() { vcs_info }
+precmd() {
+  vcs_info
+  # Reload RSS feeds in the background at most every 30 min
+  local rss_stamp=~/.cache/newsboat-reload
+  if [[ ! -f $rss_stamp || -n $rss_stamp(#qN.mm+30) ]]; then
+    mkdir -p ~/.cache && touch $rss_stamp
+    (newsboat -x reload &>/dev/null &)
+  fi
+}
 zstyle ':vcs_info:git:*' formats '%F{yellow}%b%f'
 last_status() {
   local last_cmd_status="$?"
@@ -127,7 +135,13 @@ show_git_branch() {
 # Device-specific prompt segment. No-op by default; device config
 # (devices/<hostname>/.zshrc) can redefine it.
 show_device_segment() { }
-PROMPT='$(last_status)%F{blue}%~%f$(show_device_segment)$(show_git_branch)
+show_rss_unread() {
+  local db=~/.local/share/newsboat/cache.db
+  [[ -f $db ]] || return
+  local n=$(sqlite3 -readonly $db "select count(*) from rss_item where unread=1 and deleted=0" 2>/dev/null)
+  (( n > 0 )) && echo " %F{cyan}rss:$n%f"
+}
+PROMPT='$(last_status)%F{blue}%~%f$(show_device_segment)$(show_rss_unread)$(show_git_branch)
 $ '
 
 alias ls="eza -la --icons=always"
@@ -139,7 +153,7 @@ alias t="tmux attach-session"
 alias lg='lazygit -ucd ~/.config/lazygit'
 alias ai="aider --config ~/.config/.aider.conf.yml --chat-mode ask"
 alias refresh-terminal="source ~/.zshrc && source ~/.zshenv"
-alias refresh-stow="cd ~/Workspace/dotfiles && stow -t $HOME -S claude git lazygit nvim tmux wezterm zsh"
+alias refresh-stow="cd ~/Workspace/dotfiles && stow -t $HOME -S claude git lazygit newsboat nvim tmux wezterm zsh"
 alias git-hash="git rev-parse HEAD | tee /dev/tty | pbcopy"
 
 # Init homebrew
@@ -167,6 +181,12 @@ if [ -d ~/Workspace/dotfiles/devices/$(hostname) ]; then
   # ~/.gitconfig is the device-specific git config (shared config lives in
   # ~/.config/git/config). `git config --global` writes land here.
   ln -sf ~/Workspace/dotfiles/devices/$(hostname)/.gitconfig ~/.gitconfig
+
+  # Newsboat feeds differ per device; the shared config is in the newsboat package.
+  if [[ -f ~/Workspace/dotfiles/devices/$(hostname)/newsboat/urls ]]; then
+    mkdir -p ~/.config/newsboat
+    ln -sf ~/Workspace/dotfiles/devices/$(hostname)/newsboat/urls ~/.config/newsboat/urls
+  fi
 elif [[ ! -e ~/.gitconfig ]]; then
   # No device config: keep a local ~/.gitconfig so `git config --global`
   # doesn't fall back to writing into the shared ~/.config/git/config.
