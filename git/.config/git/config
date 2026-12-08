@@ -1,6 +1,6 @@
-# Include dynamically generated config based on current device.
-[include]
-  path = ~/Workspace/dotfiles/generated/.gitconfig
+# Shared git config. Device-specific settings live in ~/.gitconfig, which is a
+# symlink to devices/<hostname>/.gitconfig (see zsh/.zshrc). Tools that run
+# `git config --global` write there, keeping this file clean.
 
 # Personal git configuration.
 [alias]

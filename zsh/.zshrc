@@ -161,8 +161,13 @@ bindkey '^[[B' history-search-forward
 if [ -d ~/Workspace/dotfiles/devices/$(hostname) ]; then
   source ~/Workspace/dotfiles/devices/$(hostname)/.zshrc
 
-  mkdir -p ~/Workspace/dotfiles/generated
-  cp -f ~/Workspace/dotfiles/devices/$(hostname)/.gitconfig ~/Workspace/dotfiles/generated/.gitconfig
+  # ~/.gitconfig is the device-specific git config (shared config lives in
+  # ~/.config/git/config). `git config --global` writes land here.
+  ln -sf ~/Workspace/dotfiles/devices/$(hostname)/.gitconfig ~/.gitconfig
+elif [[ ! -e ~/.gitconfig ]]; then
+  # No device config: keep a local ~/.gitconfig so `git config --global`
+  # doesn't fall back to writing into the shared ~/.config/git/config.
+  touch ~/.gitconfig
 fi
 
 export PATH=$HOME/.local/bin:$PATH
