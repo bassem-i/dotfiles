@@ -44,6 +44,7 @@ function create_or_attach_tmux_session() {
   else
     echo "Creating tmux session..."
     tmux new-session -d -s "$branch_name" -n "C" -c "$worktree_dir"
+    tmux set-option -t "$branch_name" @section "backlog"
     tmux send-keys -t "$branch_name:C" "claude" Enter
     tmux new-window -d -t "$branch_name" -n "ZSH" -c "$worktree_dir"
     tmux switch -t "$branch_name"
