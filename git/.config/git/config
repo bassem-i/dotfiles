@@ -1,5 +1,5 @@
 # Shared git config. Device-specific settings live in ~/.gitconfig, which is a
-# symlink to devices/<hostname>/.gitconfig (see zsh/.zshrc). Tools that run
+# symlink to devices/<hostname>/.gitconfig (see ~/.config/zsh/zshrc). Tools that run
 # `git config --global` write there, keeping this file clean.
 
 # Personal git configuration.
