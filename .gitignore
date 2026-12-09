@@ -11,3 +11,6 @@ lazygit/.config/lazygit/state.yml
 # tracks a claude/.claude package to manage ~/.claude/settings.json via stow
 !/claude/.claude/
 !/claude/.claude/**
+
+# lazygit runtime state
+lazygit/.config/lazygit/state.yml*
